@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@tailwind components;
+@tailwind utilities;
+
+
+
+@supports not (height: 100dvh) {
+  .welcome-container {
+    height: calc(100vh - 5rem) !important;
+  }
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+
+}
+
+/*Для плавного масшарбирования*/
+img {
+  transition: height 0.3s ease;
+}
+
+/* {
+  border: 1px solid black;
+}
+
+body {
+  overflow-x: hidden
+}
+
+
+
+/*----- Основные стили -----*/
+.welcome-bg-circle {
+  position: absolute;
+  background-color: #7EDAFF;
+  border-radius: 50%;
+  z-index: 0;
+  transition: all 0.4s ease-out;
+}
+
+/*----- ПК-версия -----*/
+/* Левый круг */
+.welcome-bg-circle.left {
+  width: calc(100vw + 500px);
+  height: calc(100vw + 500px);
+  left: calc(-50vw - 300px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Правый круг */
+.welcome-bg-circle.right {
+  width: calc(80vw + 300px);
+  height: calc(80vw + 300px);
+  right: calc(-40vw - 150px);
+  bottom: 60%;
+}
+
+/* медиа-запросы для ПК */
+@media (min-width: 768px) {
+  .welcome-bg-circle.left {
+    width: calc(100vw + 800px);
+    height: calc(100vw + 800px);
+    left: calc(-50vw - 800px);
+  }
+
+  .welcome-bg-circle.right {
+    width: calc(80vw + 500px);
+    height: calc(80vw + 500px);
+    right: calc(-25vw - 50px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .welcome-bg-circle.left {
+    width: calc(100vw + 1200px);
+    height: calc(100vw + 1200px);
+    left: calc(-50vw - 1300px);
+  }
+}
+
+/*портретный режим */
+@media (orientation: portrait) {
+  .welcome-bg-circle.right {
+    width: calc(80vw + 600px);
+    height: calc(80vw + 600px);
+    right: calc(-20vw - 50px);
+    bottom: 80%;
+  }
+}
+
+/*----- МОБИЛЬНАЯ АДАПТАЦИЯ (только < 768px) -----*/
+@media (max-width: 767px) {
+
+  /* Левый круг ) */
+  .welcome-bg-circle.left {
+    width: calc(100vw + 200px);
+    height: calc(100vw + 200px);
+    left: 50%;
+    top: 60%;
+    bottom: -50%;
+    transform: translateX(-50%);
+  }
+
+  /* Правый круг - фиксированный отступ от низа */
+  .welcome-bg-circle.right {
+    width: calc(100vw + 200px);
+    height: calc(100vw + 200px);
+    left: 50%;
+    bottom: 500px;
+    /*  фиксированный отступ */
+    top: auto;
+    right: auto;
+    transform: translateX(-50%);
+  }
+}
+
+
+
+/* Основные стили для десктопной ориентации */
+/* Десктопная версия - горизонтальная ориентация */
+.welcome-desktop {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .welcome-desktop {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 10;
+  }
+
+  /* Панкейк - по умолчанию (альбомная ориентация) */
+  .pancake-container {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    transition: all 0.3s ease;
+  }
+
+  .pancake-image {
+    width: 35vw;
+    min-width: 550px;
+    max-width: 800px;
+    height: auto;
+    object-fit: contain;
+    transition: all 0.3s ease;
+  }
+
+  /* Текст - по умолчанию (альбомная ориентация) */
+  .text-block {
+    position: absolute;
+    right: 5vw;
+    bottom: 8vh;
+    width: clamp(300px, 45%, 900px);
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  /* Портретная ориентация (высота > ширины) */
+  @media (orientation: portrait) {
+    .pancake-container {
+      bottom: auto;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .pancake-image {
+      width: 30vw;
+      min-width: 450px;
+      max-width: 600px;
+    }
+
+    .text-block {
+      bottom: auto;
+      top: 50%;
+      right: 5vw;
+      transform: translateY(-50%);
+      width: clamp(300px, 40%, 800px);
+    }
+  }
+}
